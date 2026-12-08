@@ -8,21 +8,21 @@
 <meta property="og:title" content="Gabriel Ochoa de Zabalegui · 3D Perception Engineer">
 <meta property="og:description" content="Real-time 3D perception on a phone: camera, LiDAR and VIO fusion, object detection, ROS 2 mapping. iOS and Android.">
 <meta property="og:image" content="https://g-oza.github.io/media/map.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231A3A6B%27/%3E%3Ctext x=%2716%27 y=%2721%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2713%27 fill=%27white%27 text-anchor=%27middle%27%3EGO%3C/text%3E%3C/svg%3E">
-<meta name="theme-color" content="#D8DBE0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231F4A8A%27/%3E%3Ctext x=%2716%27 y=%2721%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2713%27 fill=%27white%27 text-anchor=%27middle%27%3EGO%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#16181C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#D8DBE0; --bg2:#CDD1D8; --surface:#E9EBEE; --ink:#141B26; --soft:#3B4655; --mute:#5E6876;
-  --line:#BCC2CB; --blue:#1A3A6B; --blue2:#24508F; --dark:#0F141B;
+  --bg:#16181C; --bg2:#1B1E23; --surface:#21252B; --surface2:#272C33; --ink:#ECEEF2; --soft:#AEB6C2; --mute:#7F8894;
+  --line:#2C3138; --blue:#1F4A8A; --blue2:#2A5BA6; --accent:#7EA3DA; --dark:#0F1114;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 ::selection{background:var(--blue);color:#fff}
-a{color:var(--blue)}
+a{color:var(--accent)}
 img,video{display:block;max-width:100%}
 .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
 h1,h2,h3{margin:0;font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;letter-spacing:-.022em;color:var(--ink)}
@@ -30,17 +30,19 @@ h1{font-size:clamp(40px,5.6vw,64px);font-weight:700}
 h2{font-size:clamp(28px,3.4vw,40px);font-weight:700}
 h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 p{margin:0;color:var(--soft)}
-.label{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:0 0 16px}
+.label{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
 .label .no{color:var(--mute);font-variant-numeric:tabular-nums}
-.label::after{content:"";height:1px;width:48px;background:var(--blue);opacity:.5}
+.label::after{content:"";height:1px;width:48px;background:var(--accent);opacity:.4}
 
-header.top{position:sticky;top:0;z-index:20;background:rgba(216,219,224,.86);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(22,24,28,.82);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 header.top .me{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
 header.top .mark{width:28px;height:28px;border-radius:6px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 12px "Inter Tight",Inter;letter-spacing:.02em}
 header.top nav{display:flex;gap:28px;align-items:center}
 header.top nav a{color:var(--soft);text-decoration:none;font-size:15px;font-weight:500;transition:color .15s}
-header.top nav a:hover{color:var(--blue)}
+header.top nav a:hover,header.top nav a.on{color:var(--ink)}
+header.top nav a.on:not(.cta){box-shadow:inset 0 -2px 0 var(--accent)}
+header.top nav a{padding:6px 0}
 header.top nav a.cta{color:#fff;background:var(--blue);padding:8px 14px;border-radius:6px}
 header.top nav a.cta:hover{background:var(--blue2);color:#fff}
 @media(max-width:720px){header.top nav a:not(.cta){display:none}header.top .me{white-space:nowrap;font-size:15px}.label::after{display:none}}
@@ -51,15 +53,19 @@ header.top nav a.cta:hover{background:var(--blue2);color:#fff}
 .hero .lead{font-size:21px;line-height:1.55;color:var(--ink);margin-top:22px;max-width:34ch}
 .facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:15px;color:var(--mute)}
 .facts span{display:flex;align-items:center;gap:8px}
-.facts span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.facts span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;background:var(--surface);transition:border-color .15s,color .15s,background .15s}
-.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn:hover{border-color:#4A5563;background:var(--surface2)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.pri:hover{background:var(--blue2);color:#fff}
 .btn svg{width:16px;height:16px}
 
-.frame{position:relative;border-radius:10px;overflow:hidden;background:var(--dark);box-shadow:0 1px 2px rgba(15,20,27,.12),0 18px 40px -18px rgba(15,20,27,.45);outline:1px solid rgba(15,20,27,.18);outline-offset:-1px}
+.frame{position:relative;border-radius:10px;overflow:hidden;background:var(--dark);box-shadow:0 24px 48px -24px rgba(0,0,0,.7);outline:1px solid rgba(255,255,255,.07);outline-offset:-1px;cursor:zoom-in;transition:transform .25s ease,box-shadow .25s ease}
+.frame:hover{transform:translateY(-2px);box-shadow:0 30px 60px -24px rgba(0,0,0,.85)}
+.frame .zoom{position:absolute;right:10px;top:10px;font-size:12px;font-weight:500;color:#E6EAF0;background:rgba(15,17,20,.7);border:1px solid rgba(255,255,255,.12);border-radius:5px;padding:3px 8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.frame:hover .zoom{opacity:1}
 .frame img,.frame video{width:100%}
 .wide16{aspect-ratio:16/9}
 .wide16 img,.wide16 video{height:100%;object-fit:cover}
@@ -76,8 +82,9 @@ section.alt{background:var(--bg2)}
 
 .steps{display:grid;grid-template-columns:1fr;gap:16px;margin-top:44px}
 @media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px}
-.step .n{font:600 13px "Inter Tight",Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;transition:border-color .2s,transform .2s}
+.step:hover,.use:hover,.card:hover{border-color:#3A414B;transform:translateY(-2px)}
+.step .n{font:600 13px "Inter Tight",Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .step p{margin-top:8px;font-size:16px}
 
 .two{display:grid;grid-template-columns:1fr;gap:36px;margin-top:72px;align-items:center}
@@ -94,14 +101,15 @@ section.alt{background:var(--bg2)}
 
 .uses{display:grid;grid-template-columns:1fr;gap:16px;margin-top:44px}
 @media(min-width:860px){.uses{grid-template-columns:repeat(3,1fr)}}
-.use{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px}
+.use{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;transition:border-color .2s,transform .2s}
 .use p{margin-top:10px;font-size:16px}
 .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:2px 8px;margin-bottom:14px}
 .tag.built{color:#fff;background:var(--blue);border-color:var(--blue)}
+.stack span{transition:border-color .2s,color .2s}.stack span:hover{border-color:#3A414B;color:var(--ink)}
 
 .cards{display:grid;grid-template-columns:1fr;gap:16px;margin-top:44px}
 @media(min-width:860px){.cards{grid-template-columns:1fr 1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
 .card .when{font-size:14px;color:var(--mute)}
 .card ul{margin:4px 0 0;padding-left:18px;color:var(--soft)}
 .card li{margin:6px 0}
@@ -110,9 +118,9 @@ section.alt{background:var(--bg2)}
 
 .skills{display:grid;grid-template-columns:1fr;gap:28px;margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
 @media(min-width:860px){.skills{grid-template-columns:repeat(3,1fr)}}
-.skills h3{font-size:15px;font-family:Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.skills h3{font-size:15px;font-family:Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 
-footer{padding:96px 0 56px;background:var(--dark);color:#C9D1DB}
+footer{padding:96px 0 56px;background:var(--dark);color:#C9D1DB;border-top:1px solid var(--line)}
 footer h2{color:#F1F3F6}
 footer p{color:#AAB4C1}
 footer .grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;align-items:flex-end}
@@ -121,8 +129,16 @@ footer .btn:hover{border-color:#8FB0DC;color:#fff}
 footer .btn.pri{background:#E9EDF2;border-color:#E9EDF2;color:var(--dark)}
 footer .btn.pri:hover{background:#fff;color:var(--dark)}
 footer small{color:#7E8896}
-.fine{margin-top:64px;padding-top:24px;border-top:1px solid #263040;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.fine{margin-top:64px;padding-top:24px;border-top:1px solid #23272D;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,9,11,.92);display:flex;align-items:center;justify-content:center;padding:4vh 4vw;opacity:0;pointer-events:none;transition:opacity .2s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb .inner{max-width:min(1400px,92vw);max-height:88vh;display:flex;flex-direction:column;gap:12px}
+.lb img,.lb video{max-width:100%;max-height:80vh;border-radius:10px;margin:0 auto}
+.lb p{text-align:center;color:#AEB6C2;font-size:14px}
+.lb button{position:absolute;top:18px;right:22px;background:transparent;border:1px solid #3A414B;color:#E6EAF0;border-radius:6px;padding:6px 12px;font:500 14px Inter;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,10px);background:#ECEEF2;color:#16181C;font-size:14px;font-weight:600;padding:9px 16px;border-radius:6px;opacity:0;transition:opacity .2s,transform .2s;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
@@ -155,7 +171,7 @@ footer small{color:#7E8896}
     </div>
   </div>
   <div>
-    <div class="frame wide16"><video src="media/map.mp4" poster="media/map.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Point-cloud map of an office growing in Foxglove as an iPhone streams over ROS 2"></video></div>
+    <div class="frame wide16"><video src="media/map.mp4" poster="media/map.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Point-cloud map of an office growing in Foxglove as an iPhone streams over ROS 2"></video><span class="zoom">Enlarge</span></div>
     <p class="cap">An iPhone mapping an office, streamed over ROS 2 and shown in Foxglove.</p>
   </div>
 </div></div>
@@ -179,7 +195,7 @@ footer small{color:#7E8896}
 
   <div class="reveal two">
     <div>
-      <div class="frame wide16"><video src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Foxglove: a room mapped from the phone, with detected objects labelled in the map, next to the live camera with detections and the fused depth"></video></div>
+      <div class="frame wide16"><video src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Foxglove: a room mapped from the phone, with detected objects labelled in the map, next to the live camera with detections and the fused depth"></video><span class="zoom">Enlarge</span></div>
       <p class="cap">Object map: detections are placed in the map and kept as they are seen again.</p>
     </div>
     <div class="text">
@@ -196,14 +212,14 @@ footer small{color:#7E8896}
       <p>On phones without LiDAR, or where the LiDAR struggles, the VIO feature points serve as the metric anchors instead.</p>
     </div>
     <div class="phones">
-      <div><div class="frame"><img src="media/detections.jpg" alt="Phone screen: depth map with detected keyboard, cup, cell phone and mouse, each with its distance" loading="lazy"></div><p class="cap">Detections with distance.</p></div>
-      <div><div class="frame"><video src="media/vio.mp4" poster="media/vio.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Phone camera view of a stairwell with the VIO feature points drawn as small squares"></video></div><p class="cap">VIO feature points as anchors.</p></div>
+      <div><div class="frame"><img src="media/detections.jpg" alt="Phone screen: depth map with detected keyboard, cup, cell phone and mouse, each with its distance" loading="lazy"><span class="zoom">Enlarge</span></div><p class="cap">Detections with distance.</p></div>
+      <div><div class="frame"><video src="media/vio.mp4" poster="media/vio.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Phone camera view of a stairwell with the VIO feature points drawn as small squares"></video><span class="zoom">Enlarge</span></div><p class="cap">VIO feature points as anchors.</p></div>
     </div>
   </div>
 
   <div class="reveal two">
     <div>
-      <div class="frame wide16"><video src="media/android.mp4" poster="media/android.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Foxglove: an office mapped from an Android phone, with labelled objects and the walked path"></video></div>
+      <div class="frame wide16"><video src="media/android.mp4" poster="media/android.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Foxglove: an office mapped from an Android phone, with labelled objects and the walked path"></video><span class="zoom">Enlarge</span></div>
       <p class="cap">The Android version mapping an office into the same ROS&nbsp;2 map.</p>
     </div>
     <div class="text">
@@ -258,11 +274,12 @@ footer small{color:#7E8896}
 
 <footer id="contact"><div class="wrap grid">
   <div>
-    <p class="label" style="color:#8FB0DC"><span class="no" style="color:#7E8896">04</span> Contact</p>
+    <p class="label" ><span class="no" style="color:#7E8896">04</span> Contact</p>
     <h2>Let’s talk about perception work.</h2>
     <p style="margin-top:14px;max-width:52ch">Open to perception, robotics and field engineering roles from January 2027. Based in Munich.</p>
     <div class="links">
       <a class="btn pri" href="mailto:gabriel.8az@proton.me">gabriel.8az@proton.me</a>
+      <button class="btn" type="button" data-copy="gabriel.8az@proton.me">Copy email</button>
       <a class="btn" href="https://linkedin.com/in/g-ochoa-de-zabalegui" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/G-OZA" target="_blank" rel="noopener">GitHub</a>
     </div>
@@ -271,10 +288,39 @@ footer small{color:#7E8896}
 <div class="wrap fine"><small>© 2026 Gabriel Ochoa de Zabalegui Apraiz</small><small>Munich, Germany</small></div>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged media"><button type="button" id="lbx">Close</button><div class="inner" id="lbi"></div></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
-(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+(function(){
+var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-els.forEach(function(e){io.observe(e)})})();
+els.forEach(function(e){io.observe(e)});
+/* play videos only while visible */
+var vids=document.querySelectorAll('main video, .wrap video');
+var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&!rm){var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}})},{threshold:.2});
+vids.forEach(function(v){if(rm){v.removeAttribute('autoplay');v.pause()}vo.observe(v)});
+/* active nav */
+var links={};document.querySelectorAll('header.top nav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+var so=new IntersectionObserver(function(es){es.forEach(function(e){var a=links[e.target.id];if(a&&e.isIntersecting){Object.values(links).forEach(function(x){x.classList.remove('on')});a.classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});
+['project','uses','experience','contact'].forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el)});
+/* lightbox */
+var lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),last=null;
+function close(){lb.classList.remove('open');lbi.innerHTML='';if(last)last.focus()}
+document.querySelectorAll('.frame').forEach(function(f){f.setAttribute('tabindex','0');f.setAttribute('role','button');
+ function open(){var m=f.querySelector('video,img');if(!m)return;last=f;var c=m.cloneNode(true);c.removeAttribute('loading');if(c.tagName==='VIDEO'){c.controls=true;c.muted=true;c.autoplay=true;c.loop=true;c.setAttribute('playsinline','')}
+  lbi.innerHTML='';lbi.appendChild(c);var cap=f.parentNode.querySelector('.cap');if(cap){var p=document.createElement('p');p.textContent=cap.textContent;lbi.appendChild(p)}
+  lb.classList.add('open');document.getElementById('lbx').focus();if(c.play){var pr=c.play();if(pr&&pr.catch)pr.catch(function(){})}}
+ f.addEventListener('click',open);f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+lb.addEventListener('click',function(e){if(e.target===lb)close()});document.getElementById('lbx').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close()});
+/* copy email */
+var t=document.getElementById('toast'),tt;
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-copy');
+ function ok(){t.textContent='Email copied';t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},1600)}
+ if(navigator.clipboard){navigator.clipboard.writeText(v).then(ok,function(){window.location.href='mailto:'+v})}else{window.location.href='mailto:'+v}})});
+})();
 </script>
 </body>
 </html>
