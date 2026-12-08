@@ -6,8 +6,11 @@
 <title>Gabriel Ochoa de Zabalegui · 3D Perception Engineer</title>
 <meta name="description" content="Gabriel Ochoa de Zabalegui Apraiz: 3D perception, sensor fusion and real-time deployment on edge hardware. Based in Munich.">
 <meta property="og:title" content="Gabriel Ochoa de Zabalegui · 3D Perception Engineer">
-<meta property="og:description" content="Real-time 3D perception on a phone: camera, LiDAR and VIO fusion, object detection, ROS 2 mapping. iOS and Android.">
-<meta property="og:image" content="https://g-oza.github.io/media/map.jpg">
+<meta property="og:description" content="Real-time 3D perception with a phone: depth fusion, object maps, two-phone mapping and robot-ready maps over ROS 2. iOS and Android.">
+<meta property="og:image" content="https://g-oza.github.io/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231F4A8A%27/%3E%3Ctext x=%2716%27 y=%2721%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2713%27 fill=%27white%27 text-anchor=%27middle%27%3EGO%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#16181C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,6 +134,19 @@ footer .btn.pri:hover{background:#fff;color:var(--dark)}
 footer small{color:#7E8896}
 .fine{margin-top:64px;padding-top:24px;border-top:1px solid #23272D;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+@media(min-width:860px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:26px 24px 26px 0}
+@media(min-width:860px){.stat+.stat{padding-left:24px;border-left:1px solid var(--line)}}
+.stat b{display:block;font:700 21px/1.2 "Inter Tight",Inter;color:var(--ink);letter-spacing:-.01em}
+.stat span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.pair .frame{aspect-ratio:3/4;background:#141414}
+.pair img{height:100%;object-fit:contain}
+.figure-num{font:700 30px/1.1 "Inter Tight",Inter;color:var(--ink)}
+.kpis{display:flex;gap:32px;margin-top:22px;flex-wrap:wrap}
+.kpis div span{display:block;font-size:13px;color:var(--mute);margin-top:6px;max-width:22ch}
+
 .lb{position:fixed;inset:0;z-index:50;background:rgba(8,9,11,.92);display:flex;align-items:center;justify-content:center;padding:4vh 4vw;opacity:0;pointer-events:none;transition:opacity .2s}
 .lb.open{opacity:1;pointer-events:auto}
 .lb .inner{max-width:min(1400px,92vw);max-height:88vh;display:flex;flex-direction:column;gap:12px}
@@ -139,20 +155,7 @@ footer small{color:#7E8896}
 .lb button{position:absolute;top:18px;right:22px;background:transparent;border:1px solid #3A414B;color:#E6EAF0;border-radius:6px;padding:6px 12px;font:500 14px Inter;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,10px);background:#ECEEF2;color:#16181C;font-size:14px;font-weight:600;padding:9px 16px;border-radius:6px;opacity:0;transition:opacity .2s,transform .2s;z-index:60;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-/* 3D tilt */
-.tilt{perspective:1100px}
-.tilt>.frame{transform-style:preserve-3d;will-change:transform;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
-@media(min-width:920px) and (hover:hover){
-  .tilt.l>.frame{transform:rotateY(14deg) rotateX(4deg)}
-  .tilt.r>.frame{transform:rotateY(-14deg) rotateX(4deg)}
-  .tilt>.frame{box-shadow:0 40px 70px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.05)}
-  .tilt>.frame.live{transition:transform .12s linear,box-shadow .5s ease}
-  .tilt>.frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07),rgba(255,255,255,0) 40%);border-radius:inherit}
-  .phones.tilt{transform:rotateY(-16deg) rotateX(5deg);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-  .phones.tilt:hover{transform:none}
-  .phones.tilt>div:first-child{transform:translateZ(30px)}
-}
-@media(prefers-reduced-motion:reduce){.tilt>.frame,.phones.tilt{transition:none}}
+
 
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
@@ -186,21 +189,36 @@ footer small{color:#7E8896}
     </div>
   </div>
   <div>
-    <div class="tilt r"><div class="frame wide16"><video src="media/map.mp4" poster="media/map.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Point-cloud map of an office growing in Foxglove as an iPhone streams over ROS 2"></video><span class="zoom">Enlarge</span></div></div>
-    <p class="cap">An iPhone mapping an office, streamed over ROS 2 and shown in Foxglove.</p>
+    <div class="frame wide16"><video src="media/map.mp4" poster="media/map.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Point-cloud map of an office growing in Foxglove as an iPhone streams over ROS 2"></video><span class="zoom">Enlarge</span></div>
+    <p class="cap">An iPhone mapping an office in real time, streamed over ROS&nbsp;2.</p>
   </div>
 </div></div>
 
+<div class="wrap"><div class="stats">
+  <div class="stat"><b>iOS and Android</b><span>One pipeline, with or without LiDAR</span></div>
+  <div class="stat"><b>Native ROS&nbsp;2</b><span>Phones appear as normal ROS&nbsp;2 nodes</span></div>
+  <div class="stat"><b>Two phones, one map</b><span>Aligned live while walking</span></div>
+  <div class="stat"><b>Robot-ready maps</b><span>Object map and Nav2 occupancy grid</span></div>
+</div></div>
+
 <div class="strip"><div class="wrap">
-  <p><b>Thesis</b> with TUM Chair of Perception for Intelligent Systems, Sapios, Robotics Institute Germany</p>
+  <p><b>Master’s thesis</b> submitted Dec 2026 · TUM Chair of Perception for Intelligent Systems, Sapios, Robotics Institute Germany</p>
   <p><b>Industry</b> KUKA, Augsburg</p>
   <p><b>Publication</b> IEEE ETFA 2025</p>
 </div></div>
 
 <section id="project"><div class="wrap">
   <p class="label"><span class="no">01</span> Project · PrecisePerception</p>
-  <h2>Real-time 3D perception with a phone</h2>
-  <p class="intro">Robots, and the people working next to them, need to know where things are. That usually takes a dedicated depth camera or LiDAR rig. A modern phone already has a good camera, motion sensors, often a small LiDAR, and a neural accelerator. I built an app, for iOS and Android, that turns it into a 3D perception sensor and streams what it sees to a robot-side computer over ROS&nbsp;2.</p>
+  <div class="two" style="margin-top:0;align-items:start">
+    <div>
+      <h2>Real-time 3D perception with a phone</h2>
+      <p class="intro">Robots, and the people working next to them, need to know where things are. That usually takes a dedicated depth camera or LiDAR rig. A modern phone already has a good camera, motion sensors, often a small LiDAR, and a neural accelerator. I built an app, for iOS and Android, that turns it into a 3D perception sensor and streams what it sees to a robot-side computer over ROS&nbsp;2.</p>
+    </div>
+    <div>
+      <div class="frame wide16"><video src="media/demo.mp4" poster="media/demo.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A person holding the phone in a meeting room, next to the phone’s live depth view"></video><span class="zoom">Enlarge</span></div>
+      <p class="cap">The phone in hand, and its live depth on screen.</p>
+    </div>
+  </div>
 
   <div class="reveal steps">
     <div class="step"><p class="n">1 · Sense</p><h3>Image and metric anchors</h3><p>The camera image, plus a few points measured in metres: from the LiDAR where the phone has one, or from visual-inertial odometry (VIO), the feature points ARKit and ARCore track with camera and IMU.</p></div>
@@ -210,8 +228,8 @@ footer small{color:#7E8896}
 
   <div class="reveal two">
     <div>
-      <div class="tilt l"><div class="frame wide16"><video src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Foxglove: a room mapped from the phone, with detected objects labelled in the map, next to the live camera with detections and the fused depth"></video><span class="zoom">Enlarge</span></div></div>
-      <p class="cap">Object map: detections are placed in the map and kept as they are seen again.</p>
+      <div class="frame wide16"><video src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Foxglove: a room mapped from the phone, with detected objects labelled in the map, next to the live camera with detections and the fused depth"></video><span class="zoom">Enlarge</span></div>
+      <p class="cap">Objects are placed in the map and kept as they are seen again.</p>
     </div>
     <div class="text">
       <h3>A map that remembers objects</h3>
@@ -226,44 +244,69 @@ footer small{color:#7E8896}
       <p>Live depth with every detected object and its distance in metres, a 3D point-cloud viewer, and a choice of depth models and detectors that can be swapped as better ones come out.</p>
       <p>On phones without LiDAR, or where the LiDAR struggles, the VIO feature points serve as the metric anchors instead.</p>
     </div>
-    <div class="phones tilt">
-      <div><div class="frame"><video src="media/detect.mp4" poster="media/detect.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Phone screen: live depth with detected chairs, table, couch and laptop, each labelled with its distance in metres"></video><span class="zoom">Enlarge</span></div><p class="cap">Live detections with their distance.</p></div>
+    <div class="phones">
+      <div><div class="frame"><video src="media/detect.mp4" poster="media/detect.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Phone screen: live depth with detected chairs, table, couch and laptop, each labelled with its distance in metres"></video><span class="zoom">Enlarge</span></div><p class="cap">Detections with their distance.</p></div>
       <div><div class="frame"><video src="media/vio.mp4" poster="media/vio.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Phone camera view of a stairwell with the VIO feature points drawn as small squares"></video><span class="zoom">Enlarge</span></div><p class="cap">VIO feature points as anchors.</p></div>
     </div>
   </div>
 
   <div class="reveal two">
     <div>
-      <div class="tilt l"><div class="frame wide16"><video src="media/android.mp4" poster="media/android.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Foxglove: an office mapped from an Android phone, with labelled objects and the walked path"></video><span class="zoom">Enlarge</span></div></div>
-      <p class="cap">The Android version mapping an office into the same ROS&nbsp;2 map.</p>
+      <div class="frame wide16"><video src="media/android.mp4" poster="media/android.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Foxglove: an office mapped from an Android phone, with labelled objects and the walked path"></video><span class="zoom">Enlarge</span></div>
+      <p class="cap">A mid-range Android phone without LiDAR mapping an office.</p>
     </div>
     <div class="text">
-      <h3>Also on Android</h3>
-      <p>The same pipeline runs on a mid-range Android phone without LiDAR, using ARCore’s visual-inertial tracking. It publishes the same ROS&nbsp;2 topics, so the map node and the viewer do not care which phone the data comes from.</p>
-      <p>Getting the models to run correctly on a mobile GPU meant validating each one against the CPU and picking the accelerator per model.</p>
+      <h3>Also on Android, without ROS on the phone</h3>
+      <p>The same pipeline runs on a mid-range Android phone without LiDAR, using ARCore’s visual-inertial tracking. The app speaks the ROS&nbsp;2 Zenoh protocol directly from Kotlin, so the computer sees a normal ROS&nbsp;2 node, with the same topics as the iPhone.</p>
+      <p>Each model was validated on the phone’s GPU against the CPU, and the accelerator is chosen per model.</p>
     </div>
   </div>
 
   <div class="reveal two rev">
     <div class="text">
       <h3>Two phones, one map</h3>
-      <p>An iPhone and an Android phone can map the same space together. Their maps are aligned into one shared frame on the computer, so several devices, or later several robots, can build and use a single map.</p>
+      <p>An iPhone and an Android phone map the same space at once. Their maps are aligned into one shared frame, and the alignment is corrected live while walking instead of only once at the start.</p>
+      <div class="kpis">
+        <div><p class="figure-num">53&nbsp;% → 80&nbsp;%</p><span>map overlap, aligned once vs. corrected live</span></div>
+        <div><p class="figure-num">8&nbsp;cm</p><span>median distance between the phones after alignment</span></div>
+      </div>
+      <p class="cap" style="margin-top:14px">Measured on one test walk through an office, both phones carried by one person.</p>
     </div>
-    <div class="tilt r" style="max-width:340px;justify-self:center;width:100%"><div class="frame" style="background:#141414"><img src="media/two_phones.png" alt="Top-down view of a shared map: points from the iPhone in blue, from the Android phone in orange, and white where both overlap" loading="lazy"><span class="zoom">Enlarge</span></div><p class="cap">Top-down view: iPhone in blue, Android in orange, white where both overlap.</p></div>
+    <div>
+      <div class="frame wide16"><video src="media/two_phones_robot_map.mp4" poster="media/two_phones_robot_map.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Foxglove: the shared map from both phones with the drivable robot map, next to both phones’ cameras"></video><span class="zoom">Enlarge</span></div>
+      <div class="pair">
+        <div><div class="frame"><img src="media/align_once.png" alt="Top-down map, aligned once at the start: blue iPhone and orange Android corridors are doubled" loading="lazy"><span class="zoom">Enlarge</span></div><p class="cap">Aligned once: 53&nbsp;% overlap.</p></div>
+        <div><div class="frame"><img src="media/align_live.png" alt="Top-down map, corrected live: blue and orange largely overlap in white" loading="lazy"><span class="zoom">Enlarge</span></div><p class="cap">Corrected live: 80&nbsp;% overlap.</p></div>
+      </div>
+    </div>
   </div>
 
-  <div class="stack"><span>iOS · Core ML · ARKit</span><span>Android · Kotlin · ARCore · LiteRT</span><span>ROS 2</span><span>Foxglove</span><span>Python</span><span>PyTorch</span><span>ONNX</span><span>Depth Anything</span><span>ZipDepth</span><span>YOLO</span></div>
-  <p class="note">Built during my Master’s thesis, in collaboration with the TUM Chair of Perception for Intelligent Systems, Sapios and the Robotics Institute Germany. The iOS app started from Hugging Face’s open-source Core ML depth example.</p>
+  <div class="reveal two">
+    <div>
+      <div class="frame wide16"><video src="media/robot_map_growing.mp4" poster="media/robot_map_growing.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Foxglove: a green drivable area grows along a corridor as the phones walk, next to both phones’ cameras"></video><span class="zoom">Enlarge</span></div>
+      <p class="cap">Drivable space (green) growing along a corridor as the phones walk.</p>
+    </div>
+    <div class="text">
+      <h3>A map a robot can use</h3>
+      <p>From both phones’ 3D maps, a top-down grid is built: green where a robot can drive, white where obstacles are. One button saves it in the standard ROS&nbsp;2 navigation format (Nav2), so a robot can load it directly.</p>
+    </div>
+  </div>
+
+  <div class="stack"><span>iOS · Core ML · ARKit</span><span>Android · Kotlin · ARCore · LiteRT</span><span>ROS 2 · Zenoh</span><span>Nav2</span><span>Foxglove</span><span>Python</span><span>PyTorch</span><span>ONNX</span><span>Depth Anything</span><span>ZipDepth</span><span>YOLO</span></div>
+  <p class="note">Built during my Master’s thesis, in collaboration with the TUM Chair of Perception for Intelligent Systems, Sapios and the Robotics Institute Germany. The iOS app started from Hugging Face’s open-source Core ML depth example. Code available on request.</p>
 </div></section>
 
 <section class="alt" id="uses"><div class="wrap">
   <p class="label"><span class="no">02</span> Applications</p>
   <h2>Where this is useful</h2>
-  <p class="intro">A low-cost sensor that knows where things are, in metres, opens up a few directions I want to work on.</p>
+  <p class="intro">A low-cost sensor that knows where things are, in metres. What it is already used for, and where I want to take it.</p>
   <div class="reveal uses">
-    <div class="use"><span class="tag built">Working prototype</span><h3>Mapping and object search</h3><p>Walk through a space and keep a map of where objects are, so they can be looked up later and a robot or a person can go straight to them.</p></div>
-    <div class="use"><span class="tag">Next</span><h3>Context for robot policies</h3><p>Metric depth, objects and their 3D positions are the kind of input vision-language-action (VLA) models and task planners need: “bring me the mouse” becomes a known target in the map.</p></div>
-    <div class="use"><span class="tag">Next</span><h3>Low-cost perception for mobile robots</h3><p>A phone as the perception unit for prototypes and small fleets: calibrated, time-synchronised sensors and on-board compute in one device, replaceable as phones improve.</p></div>
+    <div class="use"><span class="tag built">Working prototype</span><h3>Robot onboarding by walking</h3><p>Walk a site once with a phone and hand the robot its map, a drivable grid and a list of where things are.</p></div>
+    <div class="use"><span class="tag built">Working prototype</span><h3>Shared maps</h3><p>Several devices build one map together. Working today for two phones carried through the same space.</p></div>
+    <div class="use"><span class="tag">Partly built</span><h3>Finding things</h3><p>“Where is the nearest chair?” answered from the object map, so a robot or a person can go straight to it.</p></div>
+    <div class="use"><span class="tag">Next</span><h3>Context for robot policies</h3><p>Metric depth and objects with 3D positions are the input vision-language-action (VLA) models and task planners need: “bring me the mouse” becomes a known target.</p></div>
+    <div class="use"><span class="tag">Next</span><h3>Low-cost perception unit</h3><p>A phone as the perception unit for prototypes and small fleets: calibrated, time-synchronised sensors and compute in one device.</p></div>
+    <div class="use"><span class="tag">Next</span><h3>Field work</h3><p>As-built checks on construction sites, warehouse inventory and room-scale digital twins, with hardware people already carry.</p></div>
   </div>
 </div></section>
 
@@ -328,13 +371,6 @@ vids.forEach(function(v){if(rm){v.removeAttribute('autoplay');v.pause()}vo.obser
 var links={};document.querySelectorAll('header.top nav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
 var so=new IntersectionObserver(function(es){es.forEach(function(e){var a=links[e.target.id];if(a&&e.isIntersecting){Object.values(links).forEach(function(x){x.classList.remove('on')});a.classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});
 ['project','uses','experience','contact'].forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el)});
-/* interactive 3D tilt follows the pointer */
-if(!rm&&window.matchMedia('(hover: hover) and (min-width: 920px)').matches){
- document.querySelectorAll('.tilt>.frame').forEach(function(f){
-  f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-   f.classList.add('live');f.style.transform='rotateY('+(x*10).toFixed(2)+'deg) rotateX('+(-y*8).toFixed(2)+'deg) translateZ(12px)'});
-  f.addEventListener('pointerleave',function(){f.classList.remove('live');f.style.transform=''})});
-}
 /* lightbox */
 var lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),last=null;
 function close(){lb.classList.remove('open');lbi.innerHTML='';if(last)last.focus()}
