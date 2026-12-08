@@ -195,7 +195,7 @@ footer small{color:#7E8896}
 </div></div>
 
 <div class="wrap"><div class="stats">
-  <div class="stat"><b>iOS and Android</b><span>One pipeline, with or without LiDAR</span></div>
+  <div class="stat"><b>Real time on the phone</b><span>iOS and Android, with or without LiDAR</span></div>
   <div class="stat"><b>Native ROS&nbsp;2</b><span>Phones appear as normal ROS&nbsp;2 nodes</span></div>
   <div class="stat"><b>Two phones, one map</b><span>Aligned live while walking</span></div>
   <div class="stat"><b>Robot-ready maps</b><span>Object map and Nav2 occupancy grid</span></div>
@@ -212,7 +212,7 @@ footer small{color:#7E8896}
   <div class="two" style="margin-top:0;align-items:start">
     <div>
       <h2>Real-time 3D perception with a phone</h2>
-      <p class="intro">Robots, and the people working next to them, need to know where things are. That usually takes a dedicated depth camera or LiDAR rig. A modern phone already has a good camera, motion sensors, often a small LiDAR, and a neural accelerator. I built an app, for iOS and Android, that turns it into a 3D perception sensor and streams what it sees to a robot-side computer over ROS&nbsp;2.</p>
+      <p class="intro">Robots, and the people working next to them, need to know where things are. That usually takes a dedicated depth camera or LiDAR rig. A modern phone already has a good camera, motion sensors, often a small LiDAR, and a neural accelerator. I built an app, for iOS and Android, that turns it into a real-time 3D perception sensor and streams what it sees to a robot-side computer over ROS&nbsp;2.</p>
     </div>
     <div>
       <div class="frame wide16"><video src="media/demo.mp4" poster="media/demo.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A person holding the phone in a meeting room, next to the phone’s live depth view"></video><span class="zoom">Enlarge</span></div>
@@ -222,7 +222,7 @@ footer small{color:#7E8896}
 
   <div class="reveal steps">
     <div class="step"><p class="n">1 · Sense</p><h3>Image and metric anchors</h3><p>The camera image, plus a few points measured in metres: from the LiDAR where the phone has one, or from visual-inertial odometry (VIO), the feature points ARKit and ARCore track with camera and IMU.</p></div>
-    <div class="step"><p class="n">2 · Fuse</p><h3>Dense depth in metres</h3><p>A depth network runs on every frame. Its dense output has no real scale, so it is aligned to the metric anchors frame by frame.</p></div>
+    <div class="step"><p class="n">2 · Fuse</p><h3>Dense depth in metres</h3><p>A depth network runs on the phone, in real time, on every frame. Its dense output has no real scale, so it is aligned to the metric anchors frame by frame.</p></div>
     <div class="step"><p class="n">3 · Understand</p><h3>Objects, distances, map</h3><p>Objects are detected and placed in 3D, the scene is shown as a point cloud, and everything is streamed over ROS&nbsp;2 to build a map.</p></div>
   </div>
 
@@ -267,17 +267,12 @@ footer small{color:#7E8896}
       <h3>Two phones, one map</h3>
       <p>An iPhone and an Android phone map the same space at once. Their maps are aligned into one shared frame, and the alignment is corrected live while walking instead of only once at the start.</p>
       <div class="kpis">
-        <div><p class="figure-num">53&nbsp;% → 80&nbsp;%</p><span>map overlap, aligned once vs. corrected live</span></div>
-        <div><p class="figure-num">8&nbsp;cm</p><span>median distance between the phones after alignment</span></div>
+        <div><p class="figure-num">8&nbsp;cm</p><span>median distance between the two phones’ positions after alignment</span></div>
       </div>
       <p class="cap" style="margin-top:14px">Measured on one test walk through an office, both phones carried by one person.</p>
     </div>
     <div>
       <div class="frame wide16"><video src="media/two_phones_robot_map.mp4" poster="media/two_phones_robot_map.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Foxglove: the shared map from both phones with the drivable robot map, next to both phones’ cameras"></video><span class="zoom">Enlarge</span></div>
-      <div class="pair">
-        <div><div class="frame"><img src="media/align_once.png" alt="Top-down map, aligned once at the start: blue iPhone and orange Android corridors are doubled" loading="lazy"><span class="zoom">Enlarge</span></div><p class="cap">Aligned once: 53&nbsp;% overlap.</p></div>
-        <div><div class="frame"><img src="media/align_live.png" alt="Top-down map, corrected live: blue and orange largely overlap in white" loading="lazy"><span class="zoom">Enlarge</span></div><p class="cap">Corrected live: 80&nbsp;% overlap.</p></div>
-      </div>
     </div>
   </div>
 
@@ -289,6 +284,18 @@ footer small{color:#7E8896}
     <div class="text">
       <h3>A map a robot can use</h3>
       <p>From both phones’ 3D maps, a top-down grid is built: green where a robot can drive, white where obstacles are. One button saves it in the standard ROS&nbsp;2 navigation format (Nav2), so a robot can load it directly.</p>
+    </div>
+  </div>
+
+  <div class="reveal two rev">
+    <div class="text">
+      <h3>From a map to a task</h3>
+      <p>The result is more than a point cloud. The map holds the structure of the space, its rooms, corridors and drivable floor, and which objects are where.</p>
+      <p>That is what a request like <i>“get me the bottle”</i> needs: find the bottle in the object map, know which room it is in, and plan a path there on the drivable map. The map and the object list are built today; turning a spoken request into a robot task is the next step.</p>
+    </div>
+    <div>
+      <div class="frame wide16"><video src="media/scene_objects.mp4" poster="media/scene_objects.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Foxglove: the camera moves through the shared 3D map and centres on labelled objects such as chairs, a dining table, a TV, a keyboard and a bottle"></video><span class="zoom">Enlarge</span></div>
+      <p class="cap">Moving through the shared map: chairs, table, TV, keyboard and a bottle, each with its place in 3D.</p>
     </div>
   </div>
 
