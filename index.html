@@ -223,11 +223,11 @@ footer small{color:#7E8896}
   <div class="reveal two rev">
     <div class="text">
       <h3>On the phone</h3>
-      <p>Live depth with detections and their distance, a 3D point-cloud viewer, and a choice of depth models and detectors that can be swapped as better ones come out.</p>
+      <p>Live depth with every detected object and its distance in metres, a 3D point-cloud viewer, and a choice of depth models and detectors that can be swapped as better ones come out.</p>
       <p>On phones without LiDAR, or where the LiDAR struggles, the VIO feature points serve as the metric anchors instead.</p>
     </div>
     <div class="phones tilt">
-      <div><div class="frame"><img src="media/detections.jpg" alt="Phone screen: depth map with detected keyboard, cup, cell phone and mouse, each with its distance" loading="lazy"><span class="zoom">Enlarge</span></div><p class="cap">Detections with distance.</p></div>
+      <div><div class="frame"><video src="media/detect.mp4" poster="media/detect.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Phone screen: live depth with detected chairs, table, couch and laptop, each labelled with its distance in metres"></video><span class="zoom">Enlarge</span></div><p class="cap">Live detections with their distance.</p></div>
       <div><div class="frame"><video src="media/vio.mp4" poster="media/vio.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Phone camera view of a stairwell with the VIO feature points drawn as small squares"></video><span class="zoom">Enlarge</span></div><p class="cap">VIO feature points as anchors.</p></div>
     </div>
   </div>
@@ -242,6 +242,14 @@ footer small{color:#7E8896}
       <p>The same pipeline runs on a mid-range Android phone without LiDAR, using ARCore’s visual-inertial tracking. It publishes the same ROS&nbsp;2 topics, so the map node and the viewer do not care which phone the data comes from.</p>
       <p>Getting the models to run correctly on a mobile GPU meant validating each one against the CPU and picking the accelerator per model.</p>
     </div>
+  </div>
+
+  <div class="reveal two rev">
+    <div class="text">
+      <h3>Two phones, one map</h3>
+      <p>An iPhone and an Android phone can map the same space together. Their maps are aligned into one shared frame on the computer, so several devices, or later several robots, can build and use a single map.</p>
+    </div>
+    <div class="tilt r" style="max-width:340px;justify-self:center;width:100%"><div class="frame" style="background:#141414"><img src="media/two_phones.png" alt="Top-down view of a shared map: points from the iPhone in blue, from the Android phone in orange, and white where both overlap" loading="lazy"><span class="zoom">Enlarge</span></div><p class="cap">Top-down view: iPhone in blue, Android in orange, white where both overlap.</p></div>
   </div>
 
   <div class="stack"><span>iOS · Core ML · ARKit</span><span>Android · Kotlin · ARCore · LiteRT</span><span>ROS 2</span><span>Foxglove</span><span>Python</span><span>PyTorch</span><span>ONNX</span><span>Depth Anything</span><span>ZipDepth</span><span>YOLO</span></div>
